@@ -1,17 +1,42 @@
-                                                           Welcome to ReadMe of Space API Project
+# Space Exploration: Mars Rover Photos & Tesla Roadster Tracking
 
+A Node.js, Express and Pug web app that brings NASA space data together in one place.
 
+**Live demo:** https://api-project-call.vercel.app
+**Case study:** https://udipmandora.com/projects/nasa-spacex-api
 
-This project uses API from NASA & SpaceX to showcase data which is not common
+## What it shows
 
-First, I am fetching data from NASA's API to showcase images captured by 7 different type of cameras and 3 different type of rovers. All 7 cameras presents different type
-of technology to show images. In addition to that, these images of 7 cameras are taken on different sol which is something I had to be careful of becuase 2 of the 3 rovers
-had been out of connection for a while now. 
+- **Mars rover cameras:** a page for each of Curiosity's cameras (FHAZ, RHAZ, MAST, ChemCam, MAHLI, MARDI and NAVCAM) with the latest raw images the rover has sent back, plus Opportunity's PANCAM.
+- **Tesla Roadster tracking:** where the Roadster launched on the first Falcon Heavy in 2018 is today: distance from Earth, Mars and the Sun, speed, and its orbit around the Sun.
 
-Secondly, I am using SpaceX API because Elon Musk has sent a car to space and land it on MARS. Now, that is a new thing to do and spaceX is keeping track of that car and
-has crated an API to capture all the data regarding to car. I am updating that data everyday so it will give the current update of Tesla Roadster and I have been displaying 
-data in table and also, giving images as well which were also fetched from API. 
+## Data sources
 
-I have given fonts a bit of space type look to give that feel. 
+No API keys are needed.
 
-Overall, I have tried to make it work and fetch data from both the API's succeessfully without any error.
+| Data | Source |
+|------|--------|
+| Curiosity camera photos | NASA's Mars raw image feed (`mars.nasa.gov/api/v1/raw_image_items`) |
+| Opportunity PANCAM photos | NASA Image and Video Library (`images-api.nasa.gov`) |
+| Tesla Roadster position and orbit | NASA JPL Horizons (`ssd.jpl.nasa.gov/api/horizons.api`), object -143205 |
+
+### 2026 update
+
+The project originally used NASA's Mars Rover Photos API and the SpaceX API. Both have since gone offline, so the app now uses the sources above. Roadster data is cached for an hour, and Horizons is queried one request at a time because it rejects parallel requests.
+
+## Run locally
+
+```bash
+npm install
+npm start        # http://localhost:8888
+```
+
+## Project structure
+
+- `app.js`: Express routes (one shared route for all camera pages)
+- `index.js`: local server
+- `api/index.js` and `vercel.json`: run the app as a Vercel serverless function
+- `Modules/nasa/api.js`: Mars photos
+- `Modules/roadster/roadsterAPI.js`: Roadster data from JPL Horizons
+- `views/`: Pug templates
+- `public/`: styles and images

@@ -188,3 +188,18 @@ tr:hover {
     font-weight: bolder;
     font-size: larger;
 }
+/* Photo captions and small screens (2026 update) */
+figure {
+    margin: 0;
+    text-align: center;
+}
+
+figcaption {
+    margin-top: 0.5em;
+    font-size: 0.85em;
+}
+
+img {
+    max-width: 100%;
+    object-fit: cover;
+}

@@ -1,19 +1,19 @@
-block variables 
-doctype html 
-html 
+block variables
+doctype html
+html(lang="en")
   head
     meta(charset="utf-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
     title Space Exploration
-    block scripts 
+    block scripts
       link(rel="stylesheet", type="text/css", href="/style.css")
-      script(src="https://widgets.astronomyapi.com/cdn/astronomy-api-widgets.js")
   body
-    header#header 
-      .header-content   
-        h2#site-name 
+    header#header
+      .header-content
+        h2#site-name
           a(href="/") Space Exploration
         h3 Get Photos from Space
-    main#main 
-      block main-content 
-    footer#footer 
-      p &copy; Copyright  Udip Mandora, 2023.
+    main#main
+      block main-content
+    footer#footer
+      p &copy; Udip Mandora, 2023. Photos and tracking data: NASA / JPL-Caltech.

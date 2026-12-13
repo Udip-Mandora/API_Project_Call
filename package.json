@@ -1,17 +1,19 @@
 {
   "name": "api_project_call",
-  "version": "1.0.0",
-  "description": "",
+  "version": "2.0.0",
+  "description": "Mars rover photos and live Tesla Roadster tracking from NASA data, built with Node.js, Express and Pug",
   "main": "index.js",
   "scripts": {
+    "start": "node index.js",
     "dev": "nodemon ./index.js"
+  },
+  "engines": {
+    "node": ">=18"
   },
   "author": "Udip Mandora",
   "license": "ISC",
   "dependencies": {
-    "dotenv": "^16.0.3",
     "express": "^4.18.2",
-    "express-photo-gallery": "^1.0.3",
     "pug": "^3.0.2"
   },
   "devDependencies": {

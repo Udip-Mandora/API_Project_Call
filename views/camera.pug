@@ -1,0 +1,15 @@
+extends layout
+
+block main-content
+    h1.page-title MARS IMAGES FROM THE #{camera.name.toUpperCase()}
+    if photos.length
+      ul
+        each p in photos
+          li
+            figure
+              img(src=p.src alt=`Mars photo: ${p.caption}` loading="lazy")
+              figcaption= p.caption
+    else
+      p.content No photos are available from this camera right now.
+    p.content
+      a(href="/") Back to all cameras

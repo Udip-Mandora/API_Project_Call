@@ -1,72 +1,66 @@
 extends layout
 
 block main-content
-    h2.road-header Get The Tracking Information of Elon Musk's Tesla Roadster which is roaming in space right now 
-    img#road-image(src="./Images/roadster.jpg")
-    p.road-hero Below, there is a table displaying some key information regarding the Tesla Roadster in space going towards MARS
+    h2.road-header Live tracking of Elon Musk's Tesla Roadster, orbiting the Sun since 2018
+    img#road-image(src="/Images/roadster.jpg" alt="Tesla Roadster in space")
+    p.road-hero Where the Roadster is on #{data.dataDate}, from NASA JPL's Horizons system
     table
       tr
-        th INPUT 
+        th INPUT
         th OUTPUT
       tr
         td Name
-        td #{data.name}
+        td= data.name
       tr
         td Launch Date UTC
-        td #{data.launch_date_utc}
+        td= data.launchDateUtc
       tr
-        td Launch Date Unix
-        td #{data.launch_date_unix}
+        td Launch Vehicle
+        td= data.launchVehicle
       tr
         td Launch Mass Kg
-        td #{data.launch_mass_kg}
+        td= number(data.launchMassKg)
       tr
-        td Launch Mass Lbs
-        td #{data.launch_mass_lbs}
-      tr
-        td Norad ID
-        td #{data.norad_id}
-      tr
-        td Epoch Id 
-        td #{data.epoch_jd}
+        td NORAD ID
+        td= data.noradId
       tr
         td Orbit Type
-        td #{data.orbit_type}
+        td= data.orbitType
       tr
         td Eccentricity
-        td #{data.eccentricity}
+        td= number(data.eccentricity, 4)
       tr
-        td Inclination
-        td #{data.inclination}
+        td Inclination (degrees)
+        td= number(data.inclinationDeg, 2)
       tr
-        td Longitude
-        td #{data.longitude}
+        td Orbital Period Days
+        td= number(data.periodDays, 1)
       tr
-        td Period Days
-        td #{data.period_days}
+        td Speed Kph (around the Sun)
+        td= number(data.speedKph)
       tr
-        td Speed Kph
-        td #{data.speed_kph}
-      tr
-        td Speed Mph
-        td #{data.speed_mph}
+        td Speed Mph (around the Sun)
+        td= number(data.speedMph)
       tr
         td Earth Distance KM
-        td #{data.earth_distance_km}
+        td= number(data.earthDistanceKm)
       tr
         td Earth Distance MI
-        td #{data.earth_distance_mi}
+        td= number(data.earthDistanceMi)
       tr
         td MARS Distance KM
-        td #{data.mars_distance_km}
+        td= number(data.marsDistanceKm)
       tr
         td MARS Distance MI
-        td #{data.mars_distance_mi}
-    h3.road-description Here, We have description regarding the vehicle itself which was sent to space 
-    p.road-detail #{data.details}
-    h4.image-info Now, we will see some image of Tesla Roadster
+        td= number(data.marsDistanceMi)
+      tr
+        td Sun Distance KM
+        td= number(data.sunDistanceKm)
+    h3.road-description About the car
+    p.road-detail The Roadster, with a mannequin called Starman in the driver's seat, was the test payload on Falcon Heavy's first flight on 6 February 2018. The upper stage sent it onto an orbit around the Sun that reaches beyond the orbit of Mars. It was never meant to land anywhere, and it will keep orbiting the Sun for millions of years.
+    h4.image-info Photos of the Roadster after launch
     .images-roadster
-      img(src="https://farm5.staticflickr.com/4615/40143096241_11128929df_b.jpg" alt="Roadster image")
-      img(src="https://farm5.staticflickr.com/4702/40110298232_91b32d0cc0_b.jpg" alt="Roadster image")
-      img(src="https://farm5.staticflickr.com/4676/40110297852_5e794b3258_b.jpg" alt="Roadster image")
-      img(src="https://farm5.staticflickr.com/4745/40110304192_6e3e9a7a1b_b.jpg" alt="Roadster image") 
+      img(src="https://farm5.staticflickr.com/4615/40143096241_11128929df_b.jpg" alt="Roadster image" loading="lazy")
+      img(src="https://farm5.staticflickr.com/4702/40110298232_91b32d0cc0_b.jpg" alt="Roadster image" loading="lazy")
+      img(src="https://farm5.staticflickr.com/4676/40110297852_5e794b3258_b.jpg" alt="Roadster image" loading="lazy")
+      img(src="https://farm5.staticflickr.com/4745/40110304192_6e3e9a7a1b_b.jpg" alt="Roadster image" loading="lazy")
