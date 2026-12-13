@@ -1,35 +1,81 @@
 extends layout
 
 block main-content
-    img#header(src="/Images/mars_nasa.jpg" alt="Mars")
-    h1.hero Explore the Red Planet through the eyes of NASA's rover cameras
-    p.content NASA has sent these rovers to Mars
-    ul.rovers
-      li
-        a(href="https://science.nasa.gov/mission/msl-curiosity/") Curiosity (still exploring)
-      li
-        a(href="https://science.nasa.gov/mission/mer-opportunity/") Opportunity (mission ended 2019)
-      li
-        a(href="https://science.nasa.gov/mission/mer-spirit/") Spirit (mission ended 2011)
-    p.camera-info Each rover carries several cameras built for different jobs. Pick a camera to see its photos: Curiosity's pages show the latest raw images it has sent back.
-    ul.camera
-      li
-        a(href="/fhaz") FHAZ (Front Hazard Avoidance Camera)
-      li
-        a(href="/rhaz") RHAZ (Rear Hazard Avoidance Camera)
-      li
-        a(href="/mast") MAST (Mast Camera)
-      li
-        a(href="/chemcam") CHEMCAM (Chemistry and Camera Complex)
-      li
-        a(href="/mahlicam") MAHLI (Mars Hand Lens Imager)
-      li
-        a(href="/mardicam") MARDI (Mars Descent Imager)
-      li
-        a(href="/navcam") NAVCAM (Navigation Camera)
-      li
-        a(href="/pancam") PANCAM (Panoramic Camera, Opportunity)
-    h1.hero Track the Tesla Roadster that is orbiting the Sun
-    h4.about-roadster In February 2018 the first Falcon Heavy launched Elon Musk's Tesla Roadster into space. It now circles the Sun on an orbit that crosses the orbit of Mars. See where it is today.
-    div.info-road
-      a(href="/roadster") Tesla Roadster tracking
+  section.hero
+    img.hero__image(src="/Images/mars_panaroma.jpg" alt="" fetchpriority="high")
+    .hero__shade
+    .container.hero__content
+      p.badge
+        span.badge__dot(aria-hidden="true")
+        if latestSol
+          | LIVE · CURIOSITY SOL #{latestSol} · DATA FROM NASA / JPL
+        else
+          | LIVE DATA FROM NASA / JPL
+      h1.hero__title See Mars through the rover's own eyes.
+      p.hero__lead
+        | The latest raw photos from each of Curiosity's cameras, Opportunity's panoramas, and a live fix on the Tesla Roadster that has been orbiting the Sun since 2018.
+      .hero__actions
+        a.button.button--primary(href="#cameras") Explore rover cameras
+        a.button.button--ghost(href="/roadster") Track the Roadster
+
+  section.telemetry(aria-label="Mission figures")
+    .container.telemetry__grid
+      .telemetry__item
+        p.label LATEST SOL
+        p.telemetry__value= latestSol ? number(latestSol) : "—"
+        p.telemetry__note Curiosity's days on Mars
+      .telemetry__item
+        p.label CAMERAS
+        p.telemetry__value= Object.keys(cameras).length
+        p.telemetry__note On two rovers
+      .telemetry__item
+        p.label ROADSTER ↔ EARTH
+        p.telemetry__value.is-cyan= roadster ? `${number(roadster.earthDistanceKm / 1e6, 1)}M km` : "—"
+        p.telemetry__note= roadster ? `Position for ${roadster.dataDate}` : "Live from NASA JPL"
+      .telemetry__item
+        p.label ROADSTER SPEED
+        p.telemetry__value= roadster ? `${number(roadster.speedKph)} km/h` : "—"
+        p.telemetry__note Around the Sun
+
+  section#cameras.section
+    .container
+      p.eyebrow 01 · ROVER CAMERAS
+      h2.section__title Pick a camera
+      p.section__lead Each camera has its own job. Every card shows the newest photo that camera has sent back.
+      ul.camera-grid
+        each camera, slug in cameras
+          - const cover = covers[slug]
+          li
+            a.camera-card(href=`/${slug}`)
+              .camera-card__image
+                if cover
+                  img(src=cover.src alt=`Latest photo from ${camera.rover}'s ${camera.name}` loading="lazy")
+                  span.camera-card__stamp= cover.label
+                else
+                  span.camera-card__empty No photo right now
+              .camera-card__body
+                p.camera-card__meta
+                  span.camera-card__code= camera.code
+                  span= camera.rover
+                h3.camera-card__name= camera.name
+                p.camera-card__job= camera.job
+
+  section.section.section--tight
+    .container
+      a.roadster-card(href="/roadster")
+        .roadster-card__image
+          img(src="/Images/roadster.jpg" alt="Tesla Roadster with Starman in the driver's seat, with Earth behind it" loading="lazy")
+        .roadster-card__body
+          p.eyebrow 02 · ROADSTER TRACKER
+          h2.section__title Where is the Roadster right now?
+          p.section__lead
+            | In February 2018 the first Falcon Heavy sent a Tesla Roadster onto an orbit around the Sun. NASA JPL still tracks it. See how far it is from Earth and Mars today, and where it sits on its orbit.
+          if roadster
+            dl.mini-stats
+              div
+                dt EARTH
+                dd.is-cyan #{number(roadster.earthDistanceKm / 1e6, 1)}M km
+              div
+                dt MARS
+                dd.is-orange #{number(roadster.marsDistanceKm / 1e6, 1)}M km
+          span.button.button--primary Open the tracker

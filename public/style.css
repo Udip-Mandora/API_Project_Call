@@ -1,205 +1,945 @@
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Stardos+Stencil:wght@400;700&display=swap');
+/* Space Exploration · "Mission Control" design
+   Dark space background, Mars orange for actions, telemetry cyan for live data. */
+
+:root {
+    --bg: #07090F;
+    --panel: #0D1220;
+    --panel-deep: #0A0E18;
+    --border: #1C2438;
+    --border-strong: #2A3550;
+    --text: #E9EDF5;
+    --text-2: #C4CBDA;
+    --muted: #A3ADC2;
+    --label: #8E99B0;
+    --mars: #FF7A45;
+    --mars-link: #FF8A5C;
+    --mars-hover: #FFB08F;
+    --on-mars: #1A0A03;
+    --cyan: #62D2FF;
+    --cyan-text: #9FE3FF;
+    --font-head: "Space Grotesk", system-ui, sans-serif;
+    --font-body: "Inter", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    --radius: 14px;
+    --max: 1240px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
 
 body {
-    font-family: 'Orbitron';
-    padding: 1em;
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
 }
 
 img {
-    width: 550px;
-    height: 500px;
-    border-radius: 10px;
     display: block;
-    margin: 0 auto;
+    max-width: 100%;
 }
 
 a {
-    text-decoration: none;
+    color: var(--mars-link);
 }
 
 a:hover {
-    color: darkslategrey;
-    padding: 5px 5px;
-    background-color: bisque;
-    border-radius: 10px;
+    color: var(--mars-hover);
 }
 
-ul {
-    display: flex;
-    text-decoration: none;
-    flex-direction: column;
-    gap: 2em;
-    list-style-type: none;
+:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+    border-radius: 6px;
 }
 
-li {
-    text-decoration: none;
-
+h1,
+h2,
+h3 {
+    font-family: var(--font-head);
+    line-height: 1.15;
+    margin: 0;
+    letter-spacing: -0.01em;
 }
 
-.hero {
-    text-align: center;
-    margin-top: 1.5em;
-    color: lightsalmon;
+p {
+    margin: 0;
 }
 
-.header-content {
-    display: flex;
-    flex-direction: row;
-    gap: 60em;
+.container {
+    width: 100%;
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 32px;
 }
 
-.page-title {
-    padding-top: 2px;
-}
-
-.content {
-    text-align: center;
-    margin-top: 4em;
+.skip-link {
+    position: absolute;
+    left: 16px;
+    top: -60px;
+    z-index: 100;
+    padding: 10px 16px;
+    background: var(--mars);
+    color: var(--on-mars);
+    border-radius: 8px;
     font-weight: 600;
 }
 
-.rovers {
-    text-align: center;
-    padding-top: 1em;
+.skip-link:focus {
+    top: 12px;
 }
 
-.rovers li {
-    font-weight: 800;
+/* ---------- Header ---------- */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(7, 9, 15, 0.86);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
 }
 
-#header {
-    margin-top: 1em;
+.site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 64px;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+    text-decoration: none;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.12em;
+}
+
+.logo:hover {
+    color: var(--text);
+}
+
+.site-nav {
+    display: flex;
+    gap: 4px;
+}
+
+.site-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 10px;
+    color: var(--text-2);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.15s, background-color 0.15s;
+}
+
+.site-nav a:hover {
+    color: var(--text);
+    background: var(--panel);
+}
+
+.site-nav a[aria-current="page"] {
+    color: var(--mars-link);
+}
+
+/* ---------- Shared bits ---------- */
+
+.label,
+.eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--label);
+}
+
+.eyebrow {
+    color: var(--mars-link);
+    margin-bottom: 12px;
+}
+
+.is-cyan {
+    color: var(--cyan) !important;
+}
+
+.is-orange {
+    color: var(--mars) !important;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border: 1px solid #1F3A4A;
+    background: rgba(98, 210, 255, 0.08);
+    color: var(--cyan-text);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+}
+
+.badge__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 0 0 rgba(98, 210, 255, 0.6);
+    animation: pulse 2.4s ease-out infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(98, 210, 255, 0.6); }
+    70% { box-shadow: 0 0 0 8px rgba(98, 210, 255, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(98, 210, 255, 0); }
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.15s;
+    cursor: pointer;
+}
+
+.button--primary {
+    background: var(--mars);
+    color: var(--on-mars);
+}
+
+.button--primary:hover {
+    background: var(--mars-hover);
+    color: var(--on-mars);
+}
+
+.button--ghost {
+    border-color: var(--border-strong);
+    color: var(--text);
+    background: rgba(13, 18, 32, 0.6);
+}
+
+.button--ghost:hover {
+    border-color: var(--mars);
+    color: var(--text);
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+    position: relative;
+    min-height: min(88vh, 760px);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+}
+
+.hero--short {
+    min-height: min(62vh, 540px);
+}
+
+.hero__image {
+    position: absolute;
+    inset: 0;
     width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
-.camera-info {
-    text-align: center;
-    margin-top: 3.5em;
+.hero__shade {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(7, 9, 15, 0.94) 0%, rgba(7, 9, 15, 0.78) 42%, rgba(7, 9, 15, 0.2) 100%),
+        linear-gradient(0deg, var(--bg) 0%, rgba(7, 9, 15, 0) 30%);
+}
+
+.hero__content {
+    position: relative;
+    padding-top: 72px;
+    padding-bottom: 72px;
+}
+
+.hero__title {
+    margin-top: 24px;
+    max-width: 14ch;
+    font-size: clamp(40px, 6.4vw, 76px);
     font-weight: 700;
 }
 
-.camera {
-    text-align: center;
-    margin-top: 2.5em;
-    border: 1px solid black;
-    padding: 10px;
-    width: 70%;
-    margin-left: 15em;
+.hero--short .hero__title {
+    max-width: 16ch;
+    font-size: clamp(36px, 5.2vw, 60px);
 }
 
-.camera li {
-    font-weight: bolder;
+.hero__lead {
+    margin-top: 20px;
+    max-width: 56ch;
+    color: var(--text-2);
+    font-size: 18px;
 }
 
-#footer {
-    text-align: center;
-    margin-top: 2em;
+.hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
 }
 
-table {
-    border-spacing: 10px;
-    margin-left: auto;
-    margin-right: auto;
-    margin-top: 3em;
-    /* border: 1px solid black; */
-    border-radius: 10px;
-    /* border-collapse: collapse; */
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
-    /* padding: 10px; */
+/* ---------- Telemetry strip ---------- */
+
+.telemetry {
+    background: var(--panel-deep);
+    border-bottom: 1px solid var(--border);
 }
 
-th {
-    background-color: #f2f2f2;
-    padding: 10px;
+.telemetry__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
 }
 
-tr,
-td {
-    padding: 10px;
-    text-align: center;
+.telemetry__item {
+    padding: 24px 24px 24px 0;
 }
 
-tr:nth-child(even) {
-    background-color: bisque;
+.telemetry__item + .telemetry__item {
+    padding-left: 24px;
+    border-left: 1px solid var(--border);
 }
 
-tr:hover {
-    background-color: #66ccff;
+.telemetry__value {
+    margin-top: 6px;
+    font-family: var(--font-mono);
+    font-size: 26px;
+    font-weight: 500;
+    color: var(--text);
 }
 
-.road-header {
-    text-align: center;
+.telemetry__note {
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--muted);
 }
 
-#road-image {
+/* ---------- Sections ---------- */
+
+.section {
+    padding: 88px 0;
+}
+
+.section--tight {
+    padding-top: 0;
+}
+
+.section__title {
+    font-size: clamp(28px, 3.6vw, 42px);
+    font-weight: 600;
+}
+
+.section__lead {
+    margin-top: 12px;
+    max-width: 62ch;
+    color: var(--muted);
+}
+
+/* ---------- Camera cards ---------- */
+
+.camera-grid {
+    list-style: none;
+    padding: 0;
+    margin: 40px 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.camera-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.camera-card:hover {
+    color: var(--text);
+    border-color: var(--mars);
+    transform: translateY(-2px);
+}
+
+.camera-card__image {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: var(--panel-deep);
+    display: grid;
+    place-items: center;
+}
+
+.camera-card__image img {
+    position: absolute;
+    inset: 0;
     width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
-.road-hero {
-    text-align: center;
-    font-weight: bolder;
-    font-size: larger;
+.camera-card__stamp {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(7, 9, 15, 0.82);
+    color: var(--cyan-text);
+    font-family: var(--font-mono);
+    font-size: 12px;
 }
 
-.road-description {
-    margin-top: 3em;
-    text-align: center;
+.camera-card__empty {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--label);
 }
 
-.road-detail {
+.camera-card__body {
+    padding: 18px 20px 22px;
+}
+
+.camera-card__meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--label);
+}
+
+.camera-card__code {
+    color: var(--mars-link);
+}
+
+.camera-card__name {
+    margin-top: 8px;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.camera-card__job {
+    margin-top: 6px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* ---------- Roadster card (home) ---------- */
+
+.roadster-card {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color 0.2s;
+}
+
+.roadster-card:hover {
+    color: var(--text);
+    border-color: var(--mars);
+}
+
+.roadster-card__image img {
+    width: 100%;
+    height: 100%;
+    min-height: 280px;
+    object-fit: cover;
+}
+
+.roadster-card__body {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.roadster-card__body .button {
+    margin-top: 24px;
+}
+
+.mini-stats {
+    display: flex;
+    gap: 32px;
+    margin: 24px 0 0;
+}
+
+.mini-stats dt {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: var(--label);
+}
+
+.mini-stats dd {
+    margin: 4px 0 0;
+    font-family: var(--font-mono);
+    font-size: 22px;
+}
+
+/* ---------- Inner pages ---------- */
+
+.page {
+    padding-top: 40px;
+    padding-bottom: 96px;
+}
+
+.page--narrow {
+    max-width: 720px;
+    padding-top: 96px;
+}
+
+.page--narrow .button {
+    margin-top: 32px;
+}
+
+.back-link {
+    display: inline-flex;
     align-items: center;
-    font-weight: bolder;
-    text-align: justify;
-    color: burlywood;
+    min-height: 44px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.back-link:hover {
+    color: var(--text);
+}
+
+.page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    margin-top: 16px;
+}
+
+.page-header__text {
+    flex: 1 1 520px;
 }
 
 .page-title {
-    text-align: center;
-    color: lightsalmon;
+    font-size: clamp(32px, 4.6vw, 54px);
+    font-weight: 700;
 }
 
-.about-roadster {
-    margin-top: 2em;
-    text-align: center;
-    font-weight: bold;
-    font-size: larger;
+.page-lead {
+    margin-top: 16px;
+    max-width: 64ch;
+    color: var(--text-2);
 }
 
-.info-road {
-    margin-top: 2em;
-    text-align: center;
-    font-size: larger;
-    font-weight: bold;
-}
-
-.images-roadster img {
-    padding: 20px;
-    width: 60%;
-}
-
-.image-info {
-    text-align: center;
-    font-size: large;
-    color: darkblue;
-}
-
-#footer p {
-    font-weight: bolder;
-    font-size: larger;
-}
-/* Photo captions and small screens (2026 update) */
-figure {
+.stat-boxes {
+    display: flex;
+    gap: 12px;
     margin: 0;
-    text-align: center;
 }
 
-figcaption {
-    margin-top: 0.5em;
-    font-size: 0.85em;
+.stat-boxes div {
+    min-width: 140px;
+    padding: 16px 20px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
 }
 
-img {
-    max-width: 100%;
+.stat-boxes dd {
+    margin: 6px 0 0;
+    font-family: var(--font-mono);
+    font-size: 22px;
+    color: var(--cyan);
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 40px 0 28px;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    color: var(--text-2);
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+}
+
+.chip:hover {
+    border-color: var(--mars);
+    color: var(--text);
+}
+
+.chip[aria-current="page"] {
+    background: var(--mars);
+    border-color: var(--mars);
+    color: var(--on-mars);
+    font-weight: 500;
+}
+
+.photo-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+}
+
+.photo {
+    margin: 0;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+}
+
+.photo:hover {
+    border-color: var(--mars);
+}
+
+.photo a {
+    display: block;
+    aspect-ratio: 1;
+    background: var(--panel-deep);
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
+}
+
+.photo figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.photo__label {
+    color: var(--cyan-text);
+    white-space: nowrap;
+}
+
+.photo__caption {
+    text-align: right;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.empty {
+    padding: 48px;
+    text-align: center;
+    color: var(--muted);
+    background: var(--panel);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius);
+}
+
+.pager {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 40px;
+}
+
+/* ---------- Roadster page ---------- */
+
+.tiles {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.tile {
+    padding: 22px 24px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.tile--cyan {
+    border-top: 2px solid var(--cyan);
+}
+
+.tile--orange {
+    border-top: 2px solid var(--mars);
+}
+
+.tile__value {
+    margin-top: 8px;
+    font-family: var(--font-mono);
+    font-size: 28px;
+    font-weight: 500;
+}
+
+.tile--cyan .tile__value {
+    color: var(--cyan);
+}
+
+.tile--orange .tile__value {
+    color: var(--mars);
+}
+
+.tile__note {
+    margin-top: 4px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.roadster-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.orbit-panel {
+    margin: 0;
+    padding: 28px;
+    background: var(--panel-deep);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.orbit-panel .eyebrow {
+    margin-bottom: 4px;
+}
+
+.orbit-panel__note {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.orbit {
+    display: block;
+    width: 100%;
+    max-width: 460px;
+    margin: 16px auto;
+}
+
+.legend {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    font-size: 14px;
+    color: var(--text-2);
+}
+
+.legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.legend__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.facts {
+    padding: 28px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.facts .section__title {
+    font-size: 26px;
+}
+
+.data-table {
+    width: 100%;
+    margin-top: 16px;
+    border-collapse: collapse;
+}
+
+.data-table th,
+.data-table td {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    font-size: 15px;
+}
+
+.data-table th {
+    font-weight: 500;
+    color: var(--muted);
+}
+
+.data-table td {
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--text);
+}
+
+.note {
+    margin-top: 20px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+    border-top: 1px solid var(--border);
+    background: var(--panel-deep);
+}
+
+.site-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 32px;
+    padding-top: 28px;
+    padding-bottom: 28px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.site-footer__copy a {
+    color: var(--text);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.site-footer__copy a:hover {
+    color: var(--mars-hover);
+}
+
+.site-footer__credits {
+    font-size: 13px;
+    color: var(--label);
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 720px) {
+    .container {
+        padding: 0 20px;
+    }
+
+    .logo span {
+        font-size: 13px;
+    }
+
+    .site-nav a {
+        padding: 0 10px;
+        font-size: 14px;
+    }
+
+    .telemetry__item,
+    .telemetry__item + .telemetry__item {
+        padding: 18px 0;
+        border-left: 0;
+        border-top: 1px solid var(--border);
+    }
+
+    .telemetry__item:first-child {
+        border-top: 0;
+    }
+
+    .section {
+        padding: 64px 0;
+    }
+
+    .roadster-card__body,
+    .orbit-panel,
+    .facts {
+        padding: 24px;
+    }
+
+    .stat-boxes {
+        width: 100%;
+    }
+
+    .stat-boxes div {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo span {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
 }

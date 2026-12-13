@@ -1,7 +1,11 @@
 extends layout
 
+block title
+  | Something went wrong · Space Exploration
+
 block main-content
+  .container.page.page--narrow
+    p.eyebrow SIGNAL LOST
     h1.page-title Something went wrong
-    p.content= message
-    p.content
-      a(href="/") Back to the homepage
+    p.page-lead= message
+    a.button.button--primary(href="/") Back to the homepage

@@ -1,15 +1,43 @@
 extends layout
 
+block title
+  | #{camera.name} · #{camera.rover} · Space Exploration
+
 block main-content
-    h1.page-title MARS IMAGES FROM THE #{camera.name.toUpperCase()}
+  .container.page
+    a.back-link(href="/#cameras") ← All cameras
+    header.page-header
+      .page-header__text
+        p.eyebrow #{camera.code} · #{camera.rover.toUpperCase()}
+        h1.page-title= camera.name
+        p.page-lead= camera.about
+      dl.stat-boxes
+        div
+          dt.label= camera.instrument ? "LATEST SOL" : "MISSION"
+          dd= camera.instrument ? (photos.length ? number(photos[0].sol) : "—") : "2004–2018"
+        div
+          dt.label SHOWING
+          dd #{photos.length} photos
+
+    nav.chips(aria-label="Cameras")
+      each other, otherSlug in cameras
+        a.chip(href=`/${otherSlug}` aria-current=(otherSlug === slug ? "page" : undefined))= other.code
+
     if photos.length
-      ul
-        each p in photos
+      ul.photo-grid
+        each photo in photos
           li
-            figure
-              img(src=p.src alt=`Mars photo: ${p.caption}` loading="lazy")
-              figcaption= p.caption
+            figure.photo
+              a(href=photo.src target="_blank" rel="noopener noreferrer")
+                img(src=photo.src alt=`${camera.code} photo, ${photo.label}${photo.caption ? ", " + photo.caption : ""}` loading="lazy")
+              figcaption
+                span.photo__label= photo.label
+                span.photo__caption= photo.caption
     else
-      p.content No photos are available from this camera right now.
-    p.content
-      a(href="/") Back to all cameras
+      p.empty No photos are available on this page right now.
+
+    nav.pager(aria-label="Pages")
+      if page > 0
+        a.button.button--ghost(href=(page === 1 ? `/${slug}` : `/${slug}?page=${page - 1}`)) ← Newer photos
+      if hasMore
+        a.button.button--ghost(href=`/${slug}?page=${page + 1}`)= camera.instrument ? "Load older sols →" : "More photos →"

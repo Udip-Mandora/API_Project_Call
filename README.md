@@ -24,6 +24,10 @@ No API keys are needed.
 
 The project originally used NASA's Mars Rover Photos API and the SpaceX API. Both have since gone offline, so the app now uses the sources above. Roadster data is cached for an hour, and Horizons is queried one request at a time because it rejects parallel requests.
 
+### Design
+
+The site uses a dark "mission control" design: every camera card on the home page shows that camera's newest photo, camera pages page back through older sols, and the Roadster page draws a to-scale orbit map from live Horizons positions. The original 2023 design is kept on the [`legacy-design`](https://github.com/Udip-Mandora/API_Project_Call/tree/legacy-design) branch.
+
 ## Run locally
 
 ```bash

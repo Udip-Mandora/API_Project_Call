@@ -4,16 +4,33 @@ html(lang="en")
   head
     meta(charset="utf-8")
     meta(name="viewport" content="width=device-width, initial-scale=1")
-    title Space Exploration
-    block scripts
-      link(rel="stylesheet", type="text/css", href="/style.css")
+    title
+      block title
+        | Space Exploration · Mars rover cameras and Roadster tracker
+    meta(name="description" content="See the latest raw photos from NASA's Curiosity rover cameras and track where the Tesla Roadster is in space, with live data from NASA and JPL.")
+    meta(name="theme-color" content="#07090F")
+    link(rel="preconnect" href="https://fonts.googleapis.com")
+    link(rel="preconnect" href="https://fonts.gstatic.com" crossorigin)
+    link(rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap")
+    link(rel="stylesheet" href="/style.css")
   body
-    header#header
-      .header-content
-        h2#site-name
-          a(href="/") Space Exploration
-        h3 Get Photos from Space
+    a.skip-link(href="#main") Skip to content
+    header.site-header
+      .container.site-header__inner
+        a.logo(href="/" aria-label="Space Exploration home")
+          svg(width="28" height="28" viewBox="0 0 28 28" aria-hidden="true")
+            circle(cx="14" cy="14" r="5" fill="#FF7A45")
+            ellipse(cx="14" cy="14" rx="12.5" ry="6" fill="none" stroke="#62D2FF" stroke-width="1.4" transform="rotate(-25 14 14)")
+            circle(cx="24.6" cy="9.2" r="1.8" fill="#E9EDF5")
+          span SPACE EXPLORATION
+        nav.site-nav(aria-label="Main")
+          a(href="/fhaz" aria-current=(cameras[path.slice(1)] ? "page" : undefined)) Rover cameras
+          a(href="/roadster" aria-current=(path === "/roadster" ? "page" : undefined)) Roadster tracker
     main#main
       block main-content
-    footer#footer
-      p &copy; Udip Mandora, 2023. Photos and tracking data: NASA / JPL-Caltech.
+    footer.site-footer
+      .container.site-footer__inner
+        p.site-footer__copy
+          | © 2023–#{year} #[a(href="https://udipmandora.com" target="_blank" rel="noopener noreferrer") Udip Mandora]. All rights reserved.
+        p.site-footer__credits
+          | Photos: NASA/JPL-Caltech/MSSS and NASA/JPL/Cornell. Tracking: NASA JPL Horizons. Not affiliated with NASA.

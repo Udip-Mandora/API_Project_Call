@@ -14,14 +14,27 @@ app.use(express.static(path.join(__dirname, "public")));
 const number = (value, digits = 0) =>
     value.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
 
-app.get("/", (request, response) => {
-    response.render("index");
+// Shared by every page: helpers, the camera list for navigation, and the current path.
+app.use((request, response, next) => {
+    response.locals.number = number;
+    response.locals.cameras = nasaAPI.cameras;
+    response.locals.path = request.path;
+    response.locals.year = new Date().getFullYear();
+    next();
+});
+
+app.get("/", async (request, response) => {
+    const [{ covers, latestSol }, roadster] = await Promise.all([
+        nasaAPI.getCameraCovers(),
+        roadsterAPI.getRoadsterDataQuickly(6000),
+    ]);
+    response.render("index", { covers, latestSol, roadster });
 });
 
 app.get("/roadster", async (request, response) => {
     try {
         const data = await roadsterAPI.getRoadsterData();
-        response.render("roadster", { data, number });
+        response.render("roadster", { data });
     } catch (error) {
         console.error(error);
         response.status(502).render("error", {
@@ -32,13 +45,16 @@ app.get("/roadster", async (request, response) => {
 
 // One route per camera: /fhaz, /rhaz, /mast, /chemcam, /mahlicam, /mardicam, /navcam, /pancam
 app.get("/:camera", async (request, response, next) => {
-    const camera = nasaAPI.cameras[request.params.camera];
+    const slug = request.params.camera;
+    const camera = Object.hasOwn(nasaAPI.cameras, slug) ? nasaAPI.cameras[slug] : null;
     if (!camera) {
         return next();
     }
+    // ?page=N shows older photos; page 0 is the newest.
+    const page = Math.min(Math.max(parseInt(request.query.page, 10) || 0, 0), 500);
     try {
-        const photos = await nasaAPI.getCameraPhotos(request.params.camera);
-        response.render("camera", { camera, photos });
+        const { photos, hasMore } = await nasaAPI.getCameraPhotos(slug, page);
+        response.render("camera", { slug, camera, photos, page, hasMore });
     } catch (error) {
         console.error(error);
         response.status(502).render("error", {
