@@ -6,6 +6,36 @@ const roadsterAPI = require("./Modules/roadster/roadsterAPI");
 
 const app = express();
 
+// Don't advertise the framework.
+app.disable("x-powered-by");
+
+// Security headers for every page. The pages run no JavaScript, so scripts are blocked
+// outright; photos come from NASA's servers and fonts from Google Fonts.
+const CONTENT_SECURITY_POLICY = [
+    "default-src 'self'",
+    "script-src 'none'",
+    "style-src 'self' https://fonts.googleapis.com",
+    "font-src https://fonts.gstatic.com",
+    "img-src 'self' https://*.nasa.gov",
+    "connect-src 'none'",
+    "object-src 'none'",
+    "frame-ancestors 'none'",
+    "base-uri 'self'",
+    "form-action 'none'",
+    "upgrade-insecure-requests",
+].join("; ");
+
+app.use((request, response, next) => {
+    response.set({
+        "Content-Security-Policy": CONTENT_SECURITY_POLICY,
+        "X-Frame-Options": "DENY",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
+    });
+    next();
+});
+
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "pug");
 // On Vercel, files in public/ are served directly; this covers local runs.

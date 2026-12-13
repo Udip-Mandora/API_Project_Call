@@ -802,6 +802,11 @@ p {
     border-radius: 50%;
 }
 
+.legend__dot--sun { background: #FFC24B; }
+.legend__dot--earth { background: #4F8CFF; }
+.legend__dot--mars { background: var(--mars); }
+.legend__dot--roadster { background: var(--cyan); }
+
 .facts {
     padding: 28px;
     background: var(--panel);
